@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Search the 1978 Airstream Excella 500 repair manual by part, procedure, or system.">
+  <title>Search · Airstream Field Guide</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="search.css">
+  <script type="module" src="search.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#manual-query">Skip to search</a>
+  <header class="search-bar">
+    <a href="./">Back to overview</a>
+    <span>AIRSTREAM / FIELD GUIDE</span>
+  </header>
+  <main>
+    <section class="search-hero">
+      <div class="search-wrap">
+        <p class="search-label">1978 EXCELLA 500 REPAIR MANUAL</p>
+        <h1>Search the manual</h1>
+        <form id="search-form" action="search.html" role="search">
+          <label for="manual-query">Part, procedure, or system</label>
+          <div class="search-input-row">
+            <input id="manual-query" name="q" type="search" placeholder="e.g. wheel bearings" maxlength="120" required>
+            <button type="submit">Search</button>
+          </div>
+        </form>
+        <nav class="search-examples" aria-label="Example searches">
+          <span>TRY</span>
+          <a href="?q=wheel+bearings">Wheel bearings</a>
+          <a href="?q=water+pump">Water pump</a>
+          <a href="?q=wiring+diagram">Wiring diagram</a>
+        </nav>
+      </div>
+    </section>
+    <section class="search-wrap search-results" aria-labelledby="results-heading">
+      <h2 id="results-heading">Manual pages</h2>
+      <p id="search-status" role="status">Search across all 13 chapters.</p>
+      <p class="search-note">Search uses text recognized from the scans. Check the original page for specifications and instructions.</p>
+      <ol id="matches"></ol>
+      <button id="show-more" type="button" hidden>Show more pages</button>
+      <noscript><p>Search requires JavaScript. You can still <a href="./#chapters">browse the chapter index</a>.</p></noscript>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Read the {{TITLE}} chapter of the 1978 Airstream Excella 500 service manual.">
+  <title>{{TITLE}} · Airstream Field Guide</title>
+  <link rel="stylesheet" href="../../base.css">
+  <link rel="stylesheet" href="../../chapter.css">
+  <script src="../../chapter.js" defer></script>
+</head>
+<body class="chapter" data-slug="{{SLUG}}" data-number="{{NUMBER}}" data-count="{{COUNT}}">
+  <a class="skip-link" href="#main">Skip to chapter</a>
+  <header class="reader-bar">
+    <a class="reader-home" href="../../"><span aria-hidden="true">←</span> <span>Back to overview</span></a>
+    <span class="reader-wordmark">AIRSTREAM <span> / FIELD GUIDE</span></span>
+    <nav class="reader-tools" aria-label="Manual tools">
+      <a href="#chapter-contents" id="contents-link">Contents</a>
+      <a href="../../search.html">Search</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="chapter-hero">
+      <div class="chapter-hero-inner">
+        <p class="chapter-eyebrow"><span>1978 EXCELLA 500 REPAIR MANUAL</span><span>CHAPTER {{NUMBER}} OF {{COUNT}}</span></p>
+        <div class="chapter-title-row"><h1>{{TITLE}}</h1><span class="chapter-hero-number" aria-hidden="true">{{NUMBER}}</span></div>
+        <div class="chapter-hero-footer"><span>{{PAGES}} SOURCE PAGES</span><a href="../../manual/{{SLUG}}/original.pdf">OPEN ORIGINAL PDF</a></div>
+      </div>
+    </section>
+    <div class="chapter-layout">
+      <aside class="chapter-sidebar" id="chapter-contents" aria-label="Chapter navigation">
+        <details id="contents-panel" open>
+          <summary class="sidebar-label">Chapter contents</summary>
+          <p class="sidebar-note">Jump to a section or source page.</p>
+          <nav id="contents" aria-label="Chapter contents"><p class="reader-muted">Loading contents…</p></nav>
+        </details>
+      </aside>
+      <div class="chapter-content">
+        <div class="reader-intro"><h2>Read the manual</h2><p>Pages follow the original manual. The reading text is machine transcribed. Check the scans for instructions, diagrams, and specifications.</p></div>
+        <div id="reader-status" class="reader-status" role="status">Preparing the manual pages…</div>
+        <div id="pages"></div>
+        <nav id="chapter-pagination" class="chapter-pagination" aria-label="Other chapters"></nav>
+      </div>
+    </div>
+  </main>
+  <footer class="reader-footer"><span>AIRSTREAM / FIELD GUIDE</span><a href="../../">BACK TO OVERVIEW</a></footer>
+  <dialog id="scan-dialog" class="scan-dialog" aria-label="Enlarged manual image"><div class="scan-dialog-bar"><span id="scan-dialog-label">ORIGINAL MANUAL</span><button type="button" id="close-scan" aria-label="Close enlarged image">CLOSE ×</button></div><img id="scan-dialog-image" alt=""></dialog>
+</body>
+</html>

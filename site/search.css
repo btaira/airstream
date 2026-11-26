@@ -1,0 +1,61 @@
+.search-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  min-height: 64px;
+  padding: .75rem max(1.25rem, calc((100% - 960px) / 2));
+  background: var(--paper);
+  font: 700 .82rem/1.3 var(--mono);
+}
+.search-bar span { text-align: right; }
+.search-bar a { text-underline-offset: .22em; }
+.search-wrap { width: min(960px, 100% - 2.5rem); margin-inline: auto; }
+.search-hero {
+  padding: clamp(2.5rem, 7vw, 5rem) 0;
+  background: var(--spruce) repeating-linear-gradient(90deg, transparent 0 39px, #fbf4dd0c 39px 40px);
+  color: var(--paper);
+}
+.search-label { margin: 0; color: #e5c1a3; font: 700 .83rem var(--mono); letter-spacing: .10em; }
+.search-hero h1 {
+  margin: 1rem 0 2rem;
+  font: 400 clamp(2.75rem, 8vw, 6rem)/.99 var(--display);
+  text-transform: uppercase;
+}
+#search-form label { display: block; margin-bottom: .45rem; }
+.search-input-row { display: flex; max-width: 44rem; gap: 5px; }
+.search-input-row input {
+  width: 100%;
+  min-width: 0;
+  min-height: 52px;
+  padding: .6rem .85rem;
+  border: 1px solid #b7b8a7;
+  border-radius: 0;
+  background: #fffcf4;
+  color: var(--spruce);
+}
+.search-input-row button, #show-more {
+  border: 1px solid currentColor;
+  border-radius: 0;
+  padding: .55rem 1.15rem;
+  background: #eccbb0;
+  color: #292a23;
+  font-weight: 700;
+  cursor: pointer;
+}
+.search-input-row button:hover, #show-more:hover { background: #f3b382; }
+.search-examples { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .7rem; margin-top: .9rem; font-size: .84rem; }
+.search-examples span { color: #e5c1a3; font-family: var(--mono); }
+.search-examples a { padding: .24rem .62rem; border: 1px solid #c9c6ae66; text-decoration: none; }
+.search-examples a:hover { background: #fbf4dd21; border-color: #c9c6ae; }
+.search-results { padding-block: 2rem 4rem; }
+.search-results h2 { margin: 0; font: 400 2.2rem/1.1 var(--display); text-transform: uppercase; }
+#search-status { margin: .75rem 0 .2rem; }
+.search-note { margin: 0; color: #4d6257; font-size: .9rem; }
+#matches { list-style: none; padding: 0; margin: 1.5rem 0; }
+#matches li { padding: 1rem 0 1.2rem; border-top: 1px solid var(--line); }
+#matches li:last-child { border-bottom: 1px solid var(--line); }
+.match-location { margin: 0 0 .25rem; color: var(--rust); font: 700 .78rem var(--mono); text-transform: uppercase; }
+.match-link { font-size: 1.18rem; font-weight: 700; text-underline-offset: .16em; }
+.match-excerpt { max-width: 74ch; margin: .4rem 0 0; overflow-wrap: anywhere; }
+.match-excerpt mark { color: inherit; background: #efd1a2; }

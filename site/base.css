@@ -1,0 +1,37 @@
+:root {
+  --paper: #f6f3eb;
+  --spruce: #182b26;
+  --rust: #a63d25;
+  --line: #adb2a5;
+  --display: Impact, "Arial Narrow", "Franklin Gothic Medium", sans-serif;
+  --mono: "Cascadia Mono", "Courier New", monospace;
+  --body: system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--spruce);
+  background: var(--paper);
+  font: 1rem/1.55 var(--body);
+}
+a { color: inherit; }
+button, input { font: inherit; }
+img { display: block; max-width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #d05d3e; outline-offset: 4px; }
+::selection { color: var(--spruce); background: #f6bf90; }
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  inset: 8px auto auto 8px;
+  transform: translateY(-160%);
+  padding: .65rem 1rem;
+  color: var(--spruce);
+  background: var(--paper);
+}
+.skip-link:focus { transform: none; top: 8px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

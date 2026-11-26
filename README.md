@@ -20,6 +20,25 @@ Airstream's current manuals and archive database is available at:
 
 The previously published direct URL for the 1979 owner's manual currently redirects into an error loop, so it was not archived here as an original file.
 
+## Airstream Field Guide
+
+The static web app opens with an interactive 1979 Sovereign photo, then takes you through the 1978 Excella 500 service manual in factory chapter order. It includes all 275 page scans, links to the original chapter PDFs, checked chapter contents, selected inline figure crops, and full-text search. The search index and reading layer use OCR. Use the original scans for repair instructions, diagrams, and specifications.
+
+To build and preview locally with Node.js 24:
+
+```sh
+node tools/build_site.mjs
+node tools/preview_site.mjs
+```
+
+Open [the local preview](http://127.0.0.1:4173/airstream/). The preview uses the same repository subpath as a GitHub Pages project site.
+
+For GitHub Pages, commit and push the site files and `.github/workflows/deploy-field-guide.yml` to the repository’s default branch (`main`). GitHub lists the manual workflow only after the file reaches that branch. Set **Settings → Pages → Source** to **GitHub Actions**, then open **Actions → Deploy Airstream Field Guide → Run workflow**.
+
+The workflow builds and uploads only `dist/`. Before pushing to a public repository or deploying the site, verify redistribution rights for the manual and confirm that the overview photo may be embedded. The photo loads directly from the [Airstreamer listing](https://airstreamer.jp/2026/11/10/1979-airstream-sovereign-31-145/) and is credited on the overview.
+
+The build reads the committed scans and OCR from `site/manual/`. To regenerate them on Windows, use Python with Pillow and pypdfium2 and an installed English Windows OCR language. Run `python tools/build_manual_assets.py`, then `python tools/enrich_manual_assets.py` to apply the checked contents and selected crops. Shell page 3-30 is listed in the printed contents but absent from the supplied chapter PDF.
+
 ## Verify or rebuild
 
 Ubuntu/Debian prerequisites:
