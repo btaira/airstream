@@ -1,0 +1,62 @@
+name: Finalize Airstream photo archive
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/finalize-airstream-photo.yml
+
+permissions:
+  contents: write
+
+jobs:
+  finalize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download and verify original trailer photo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p original_documents/trailer
+          photo_url='https://dl.boxcloud.com/d/1/b1!V74Aw-1raZ4cmCcb3GYvyulp7hcL-KIwhn2BL4NCfCsEyySo1BebKJ5w4vCpEx1MU-BvzpPKnAbyjxXdxdeYwNz0D0gCMcnjSL9gxNB_uUuKNiTzBLs4dfCjCx6nKwmNuEtHqbJKLkDOApdoV_rF3l26Girfrtf_0ue7M9LTi9te3wJ6MHT8AHqmuSeSXbsRms6juuN9boi7s3Mo4jQ7fk5xTNyulvp4_toajhXn5IU0KyHaZxXV4fQXYIUyIcVCT3iK8X9Dh8-c3O4Y5x1xb9R6tAwGMzBCfiw-X1K5RB47ahLhym-pB-m73cv4Kon7MIs3TCbOqZ---6EPOdRetXz24B0CQzQ-9GSpW0Q4YbiWUvb7xKE3_JiUGlUT2pHx9C3yYbgY1pvWUjDO35Idx4YXV_Wq3bY89-Ds7yKVjXkDOn9LxoqaU1-uQKVUwT20X3s9XCKBHxVQAEyF_HMI52vjIQph-UnshBxBIpRgmD07WQP9fjOosGly-3_LJjG1VLaLRhO23Q82kml8usDDiM0ST2cS_RTdP7xjHutPpXAvor5gh_Svm72_mm4qVhW0eXU9t0yB8cEPqXd5ufexbvG-N481tAVr_IK06pzwQ-D7SxQjG3B8fItuPuPHu9-hqE6aM7_0nREwOzjoJzSW27Ndw0nk4QUx4EhvKzCEOQobIFyVhQQXiGWYpWAIKYe6Muk2L3Lnv5qajaIXTtBidUGsELIzPBpHxxMv5m7sKQGrbbHqxdCi9ldwgQF03aBz9wbadd4TmbNpinUQf6mqWq-AAAEJegKZrfHF7MBuOwHGNstjjbMHiKBhtb_BdUrNvru0omocn17DPf-p8basdO2jWhOk9LtU-GEU7oWiY4o0Kq6K5gh9eVDZNAU82jIw5aJJBEH6zs5x9uCVJY_fyX106EN4BHuMuRSje38iqed-TDppx8WZ9qyb8gfSv5rGhyMptQFftTcO7Ob689I7sz30XAUmdmi4Aq_GFItkdCANNuzt4m92WC4jJMjak3BMkLKeXohm_Md6dy9vXyAMCRdrerbr8VWmXDgXDSamElcF8r9JXmNJh9fKF-HXniJfzEwkdM_Wdg_StZEvYIWOUV_YLhIENc-jgztLcGNZ3INV0j6TzewTmJqffEGMcrIqTLNIUyA6NyFvJCi8DkjxzDyYfSc7Aip6KkjfgyZEZFpjgB83pB6eo3JqaqHo6Qc08UjtCn89Bse1l-CWbjQLB3uISIG92w485SARuqE76bx9lV7PO0-ZpGXg2f0EfYXuvfJoMgcDW06CSUtqm4TUnPY9Hhqk5TFJeZTzMR71ssEWny8vljnNuyKxKV_C8g_daVLKdmA4sDE8cVIrbVpHl3U43V8JWUsZeqJ2qsnJCRfCli1ef7LEhRfQ0vuuVhZMKz4W9EadQf-HrKdHRjRUSwkmaZCPHMXy2i1Wlh5OvvPUiDas4San/download'
+          curl -fL --retry 5 --retry-all-errors "$photo_url" -o original_documents/trailer/IMG_0719.jpeg
+          echo 'fd1301436f8c01ff17aa6f2021f62cf542b40e0bf8ddb2b8c8e0cd11c4fb0ffc  original_documents/trailer/IMG_0719.jpeg' | sha256sum -c -
+          test "$(stat -c%s original_documents/trailer/IMG_0719.jpeg)" -eq 772955
+
+      - name: Update archive notes and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > original_documents/trailer/README.md <<'EOF'
+          # Trailer photograph
+
+          `IMG_0719.jpeg` is the original certification-panel photograph supplied for this project.
+
+          - Size: 772,955 bytes
+          - SHA-256: `fd1301436f8c01ff17aa6f2021f62cf542b40e0bf8ddb2b8c8e0cd11c4fb0ffc`
+
+          The image has been preserved without recompression or modification.
+          EOF
+          grep -v 'original_documents/trailer/IMG_0719.jpeg' metadata/SHA256SUMS.txt > metadata/SHA256SUMS.tmp
+          mv metadata/SHA256SUMS.tmp metadata/SHA256SUMS.txt
+          echo 'fd1301436f8c01ff17aa6f2021f62cf542b40e0bf8ddb2b8c8e0cd11c4fb0ffc  original_documents/trailer/IMG_0719.jpeg' >> metadata/SHA256SUMS.txt
+
+      - name: Commit finalized photo archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add original_documents/trailer/IMG_0719.jpeg \
+                  original_documents/trailer/README.md \
+                  metadata/SHA256SUMS.txt
+          git commit -m 'Add original trailer certification photo'
+          git push origin HEAD:main
