@@ -1,0 +1,70 @@
+name: Export GDPx PDF as Base64 Chunks
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    if: contains(github.event.head_commit.message, 'Export GDPx PDF as browser-readable base64 chunks') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out illustrated PDF branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Encode, split, and upload chunks
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF='reports/gdpx/GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf'
+          test -s "$PDF"
+          rm -rf /tmp/gdpx-chunks
+          mkdir -p /tmp/gdpx-chunks
+          base64 -w 0 "$PDF" > /tmp/gdpx.pdf.b64
+          split -b 360000 -d -a 3 /tmp/gdpx.pdf.b64 /tmp/gdpx-chunks/chunk-
+          : > reports/gdpx/paste-chunk-urls.txt
+          index=0
+          for chunk in /tmp/gdpx-chunks/chunk-*; do
+            index=$((index + 1))
+            success=0
+            for attempt in 1 2 3 4 5; do
+              URL_FILE=$(mktemp)
+              HTTP=$(curl --silent --show-error --max-time 90 \
+                --output "$URL_FILE" \
+                --write-out '%{http_code}' \
+                --data-binary "@${chunk}" \
+                https://paste.rs/ || true)
+              URL=$(tr -d '\r\n' < "$URL_FILE")
+              rm -f "$URL_FILE"
+              if [ "$HTTP" = '201' ] && echo "$URL" | grep -Eq '^https://paste\.rs/[A-Za-z0-9]+$'; then
+                printf '%03d %s\n' "$index" "$URL" | tee -a reports/gdpx/paste-chunk-urls.txt
+                success=1
+                break
+              fi
+              sleep $((attempt * 4))
+            done
+            test "$success" = '1'
+            sleep 2
+          done
+          sha256sum "$PDF" | awk '{print $1}' > reports/gdpx/paste-chunk-sha256.txt
+          wc -c < "$PDF" | tr -d ' ' > reports/gdpx/paste-chunk-size.txt
+          wc -l < reports/gdpx/paste-chunk-urls.txt | tr -d ' ' > reports/gdpx/paste-chunk-count.txt
+
+      - name: Save chunk manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx/paste-chunk-urls.txt reports/gdpx/paste-chunk-sha256.txt reports/gdpx/paste-chunk-size.txt reports/gdpx/paste-chunk-count.txt
+          git commit -m 'Record GDPx PDF base64 chunk manifest [skip ci]'
+          git push origin HEAD:automation/gdpx-figures-20261128
