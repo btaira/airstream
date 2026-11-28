@@ -1,0 +1,70 @@
+name: Deploy Illustrated GDPx PDF to Pages
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: contains(github.event.head_commit.message, 'Deploy illustrated GDPx PDF to GitHub Pages for delivery') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out illustrated branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Build existing field guide
+        run: node tools/build_site.mjs
+
+      - name: Add illustrated GDPx download
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF='reports/gdpx/GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf'
+          test -s "$PDF"
+          mkdir -p dist/downloads/gdpx
+          cp "$PDF" dist/downloads/gdpx/
+          cp reports/gdpx/qa.txt dist/downloads/gdpx/
+          cat > dist/downloads/gdpx/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>GDPx Illustrated Reader PDF</title></head>
+          <body style="font-family:system-ui,sans-serif;max-width:720px;margin:3rem auto;padding:0 1rem;line-height:1.5">
+            <h1>GDPx Illustrated Reader Edition</h1>
+            <p>Complete searchable article with all 48 original website figures embedded.</p>
+            <p><a href="GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf">Download the PDF</a></p>
+            <p><a href="qa.txt">View verification record</a></p>
+          </body></html>
+          EOF
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    runs-on: ubuntu-latest
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
