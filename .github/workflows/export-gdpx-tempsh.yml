@@ -1,0 +1,46 @@
+name: Export GDPx PDF through temp.sh
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    if: contains(github.event.head_commit.message, 'Export GDPx PDF through temp.sh for chat delivery') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out illustrated PDF branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Upload verified PDF to temp.sh
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF='reports/gdpx/GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf'
+          test -s "$PDF"
+          URL=$(curl --fail --silent --show-error --max-time 300 \
+            -F "file=@${PDF};type=application/pdf" \
+            https://temp.sh/upload)
+          URL=$(printf '%s' "$URL" | tr -d '\r\n')
+          printf '%s\n' "$URL" | tee reports/gdpx/tempsh-download-url.txt
+          grep -Eq '^https://temp\.sh/[^[:space:]]+$' reports/gdpx/tempsh-download-url.txt
+          curl --fail --silent --show-error --head --max-time 60 "$URL" | tee reports/gdpx/tempsh-head.txt
+
+      - name: Save temp.sh URL
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx/tempsh-download-url.txt reports/gdpx/tempsh-head.txt
+          git commit -m 'Record temp.sh GDPx download URL [skip ci]'
+          git push origin HEAD:automation/gdpx-figures-20261128
