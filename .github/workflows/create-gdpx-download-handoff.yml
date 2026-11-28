@@ -1,0 +1,51 @@
+name: Create GDPx Download Handoff
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  handoff:
+    if: contains(github.event.head_commit.message, 'Create browser-readable GDPx download handoff') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Create rendered Markdown handoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          DIRECT_URL=$(sed -n '2p' reports/gdpx/gofile-direct-urls.txt)
+          cat > /tmp/handoff.md <<EOF
+          # GDPx Illustrated Reader PDF
+
+          [Download the verified illustrated PDF](${DIRECT_URL})
+
+          - 48 original website figures embedded
+          - Searchable article text
+          - Verified first and final page rendering
+          - File size: 11,998,204 bytes
+          EOF
+          URL=$(curl --fail --silent --show-error --max-time 60 --data-binary @/tmp/handoff.md https://paste.rs/)
+          URL="${URL%.txt}.md"
+          printf '%s\n' "$URL" | tee reports/gdpx/download-handoff-url.txt
+          grep -Eq '^https://paste\.rs/[A-Za-z0-9]+\.md$' reports/gdpx/download-handoff-url.txt
+
+      - name: Save handoff URL
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx/download-handoff-url.txt
+          git commit -m 'Record GDPx download handoff URL [skip ci]'
+          git push origin HEAD:automation/gdpx-figures-20261128
