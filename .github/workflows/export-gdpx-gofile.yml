@@ -1,0 +1,48 @@
+name: Export GDPx PDF through Gofile
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    if: contains(github.event.head_commit.message, 'Export GDPx PDF through Gofile for chat delivery') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out illustrated PDF branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Upload verified PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF='reports/gdpx/GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf'
+          test -s "$PDF"
+          RESPONSE=$(curl --fail --silent --show-error --max-time 300 \
+            -F "file=@${PDF}" \
+            https://upload.gofile.io/uploadfile)
+          STATUS=$(python -c 'import json,sys; print(json.loads(sys.stdin.read())["status"])' <<< "$RESPONSE")
+          test "$STATUS" = 'ok'
+          PAGE_URL=$(python -c 'import json,sys; print(json.loads(sys.stdin.read())["data"]["downloadPage"])' <<< "$RESPONSE")
+          FILE_ID=$(python -c 'import json,sys; print(json.loads(sys.stdin.read())["data"]["id"])' <<< "$RESPONSE")
+          PARENT_CODE=$(python -c 'import json,sys; print(json.loads(sys.stdin.read())["data"]["parentFolderCode"])' <<< "$RESPONSE")
+          printf '%s\n%s\n%s\n' "$PAGE_URL" "$FILE_ID" "$PARENT_CODE" | tee reports/gdpx/gofile-download-info.txt
+          grep -Eq '^https://gofile\.io/d/[A-Za-z0-9]+$' reports/gdpx/gofile-download-info.txt
+
+      - name: Save Gofile information
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx/gofile-download-info.txt
+          git commit -m 'Record Gofile GDPx download information [skip ci]'
+          git push origin HEAD:automation/gdpx-figures-20261128
