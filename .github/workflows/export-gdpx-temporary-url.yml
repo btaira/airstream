@@ -1,0 +1,41 @@
+name: Export GDPx Temporary URL
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    if: contains(github.event.head_commit.message, 'Export GDPx PDF to temporary download endpoint') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out illustrated PDF branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Upload verified PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF='reports/gdpx/GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf'
+          test -s "$PDF"
+          URL=$(curl --fail --silent --show-error --max-time 180 -F "file=@${PDF}" https://0x0.st)
+          printf '%s\n' "$URL" | tee reports/gdpx/temporary-download-url.txt
+          grep -Eq '^https://[^[:space:]]+$' reports/gdpx/temporary-download-url.txt
+
+      - name: Save temporary URL
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx/temporary-download-url.txt
+          git commit -m 'Record temporary GDPx PDF download URL [skip ci]'
+          git push origin HEAD:automation/gdpx-figures-20261128
