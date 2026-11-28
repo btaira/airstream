@@ -1,0 +1,6 @@
+Source figures: 48
+Embedded figures: 48
+Browser-loaded figures: 48
+PDF bytes: 11998204
+PDF SHA-256: 89ed682ec5430aa43f6381ded0c390943066473242d611cab1f090c969cfbbe2
+Status: PASS

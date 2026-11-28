@@ -1,0 +1,928 @@
+{
+  "title": "GDPx: Measuring Frontier Model Capabilities Across the Most Valuable Domains",
+  "sourceArticle": "https://newsletter.semianalysis.com/p/gdpx-measuring-frontier-model-capabilities",
+  "archiveSource": "https://raw.githubusercontent.com/bayesiansapien/cere-bro/main/raw/rss/2026-11-02-semianalysis-gdpx-measuring-frontier-model-capabilities-across-the-m.md",
+  "generatedAt": "2026-11-28T16:08:53.093Z",
+  "sourceFigureCount": 48,
+  "figures": [
+    {
+      "number": 1,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/626a52b0-2fdf-4e15-ba75-0853f1fef8c4_2048x1965.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/626a52b0-2fdf-4e15-ba75-0853f1fef8c4_2048x1965.png",
+      "sourceBytes": 1812567,
+      "embeddedBytes": 260283,
+      "sourceWidth": 2048,
+      "sourceHeight": 1965,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1823,
+      "sha256": "3086b6f7afd01a3dbbf2aeb1403c5c9184751dd7eb1782b5407b5594d0fd7322",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 2,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/6055d6d4-60f1-4bcc-88ea-596719f3cf9d_2048x1919.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/6055d6d4-60f1-4bcc-88ea-596719f3cf9d_2048x1919.png",
+      "sourceBytes": 533258,
+      "embeddedBytes": 252813,
+      "sourceWidth": 2048,
+      "sourceHeight": 1919,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1780,
+      "sha256": "f2d19f349e300417ef2d5f29ce075d71f6ab72b14dae5ab8c60b1eacda7d615d",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 3,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/69efc6d9-782a-4606-9199-0b4cabac786a_1991x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/69efc6d9-782a-4606-9199-0b4cabac786a_1991x2048.png",
+      "sourceBytes": 1670345,
+      "embeddedBytes": 254355,
+      "sourceWidth": 1991,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1954,
+      "sha256": "60d328d10c565fa31c094b196cba9d8bb8684e8b01fb8460eafffd3e171bed34",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 4,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/23bfe0e6-277b-417a-b1db-d6223bb1f648_2048x1233.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/23bfe0e6-277b-417a-b1db-d6223bb1f648_2048x1233.png",
+      "sourceBytes": 452333,
+      "embeddedBytes": 159248,
+      "sourceWidth": 2048,
+      "sourceHeight": 1233,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1144,
+      "sha256": "93d5d9495b132e43442160f6cd35cc833e1e1b5faf20aa11a93fa4528982263d",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 5,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/8a9e242c-75d6-45f4-a7d0-aeedf067bb11_2048x1241.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/8a9e242c-75d6-45f4-a7d0-aeedf067bb11_2048x1241.png",
+      "sourceBytes": 434920,
+      "embeddedBytes": 146400,
+      "sourceWidth": 2048,
+      "sourceHeight": 1241,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1151,
+      "sha256": "11aaba00d9a5200ea64089ab6076dc3cf9b8a61d52382855f7402b0cafd575bc",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 6,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/59e97d49-0b51-49a3-ba2f-980e0edda5c7_2048x1255.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/59e97d49-0b51-49a3-ba2f-980e0edda5c7_2048x1255.png",
+      "sourceBytes": 291685,
+      "embeddedBytes": 122584,
+      "sourceWidth": 2048,
+      "sourceHeight": 1255,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1164,
+      "sha256": "2e86331d872f561dbc9c77186fc6d6abf6199276343de04a77ff0c1f0ed33281",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 7,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/ae9b2ea3-d6e3-4c8f-a522-4b49be480924_1511x851.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/ae9b2ea3-d6e3-4c8f-a522-4b49be480924_1511x851.png",
+      "sourceBytes": 298859,
+      "embeddedBytes": 241818,
+      "sourceWidth": 1511,
+      "sourceHeight": 851,
+      "embeddedWidth": 1511,
+      "embeddedHeight": 851,
+      "sha256": "0809e7c65dc8ebf1b71976434e3d8f915b4e846aae2503efc21bfb8f1ef81e9c",
+      "caption": "Source: SemiAnalysis"
+    },
+    {
+      "number": 8,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/5699d279-933e-483c-9a1a-ae0d8d696eb7_1924x1368.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/5699d279-933e-483c-9a1a-ae0d8d696eb7_1924x1368.png",
+      "sourceBytes": 381663,
+      "embeddedBytes": 423118,
+      "sourceWidth": 1924,
+      "sourceHeight": 1368,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1351,
+      "sha256": "a0d27af1e8bcf46e412fdb7ab7d991fe6bc7114841d35097271aa4495726be3c",
+      "caption": "An actual document used for an OpenAI GDPval finance task. Source: OpenAI"
+    },
+    {
+      "number": 9,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/baa0cd73-2c89-4a5c-b612-85b08d8d5c38_1513x843.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/baa0cd73-2c89-4a5c-b612-85b08d8d5c38_1513x843.png",
+      "sourceBytes": 265409,
+      "embeddedBytes": 202648,
+      "sourceWidth": 1513,
+      "sourceHeight": 843,
+      "embeddedWidth": 1513,
+      "embeddedHeight": 843,
+      "sha256": "ab9e3467842b9694583e6531f13b5c0c0b1026ad6069c9af04e7119ee2eec41e",
+      "caption": "Source: SemiAnalysis"
+    },
+    {
+      "number": 10,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/c9e6c63f-8b9e-4a4b-aa2f-347cbdbb9e73_1949x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/c9e6c63f-8b9e-4a4b-aa2f-347cbdbb9e73_1949x2048.png",
+      "sourceBytes": 1591988,
+      "embeddedBytes": 267670,
+      "sourceWidth": 1949,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1997,
+      "sha256": "8e2190c6069c9bfc346561e9093ef43ad52475b94de8dc62e53fbc24629e03e4",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 11,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/27d52e13-bf5b-4dd9-a7c3-52f7e6c91ff1_2048x1152.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/27d52e13-bf5b-4dd9-a7c3-52f7e6c91ff1_2048x1152.png",
+      "sourceBytes": 357666,
+      "embeddedBytes": 260202,
+      "sourceWidth": 2048,
+      "sourceHeight": 1152,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1069,
+      "sha256": "b0826a35505367776a5a540dcd4952ea4f7f2e0e8b690fa683af3526b683e265",
+      "caption": "Source: Extrapolate"
+    },
+    {
+      "number": 12,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/e6677a75-32c0-4b1d-8401-91dfb39a24ad_2048x1188.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/e6677a75-32c0-4b1d-8401-91dfb39a24ad_2048x1188.png",
+      "sourceBytes": 249565,
+      "embeddedBytes": 133290,
+      "sourceWidth": 2048,
+      "sourceHeight": 1188,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1102,
+      "sha256": "40e3b4d3dc29706b98476ef592aff875d42633842e954742a9f26160196f53af",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 13,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/f2593551-f647-4c74-9db1-01ffbf2c6e0f_1925x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/f2593551-f647-4c74-9db1-01ffbf2c6e0f_1925x2048.png",
+      "sourceBytes": 2113965,
+      "embeddedBytes": 263460,
+      "sourceWidth": 1925,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 2021,
+      "sha256": "f4a5854ddac4e962c2e66f5a7ebc132d25ee4f69259d3bda7eb1350a7dcc61b0",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 14,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/29ed827f-1fae-45b9-ade9-11be33d55c25_1024x1536.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/29ed827f-1fae-45b9-ade9-11be33d55c25_1024x1536.png",
+      "sourceBytes": 2263362,
+      "embeddedBytes": 305842,
+      "sourceWidth": 1024,
+      "sourceHeight": 1536,
+      "embeddedWidth": 1024,
+      "embeddedHeight": 1536,
+      "sha256": "dbd917ba87900cb6a299ca5a47a58ba0438718a0dd212cf85cb2b5b3a9d33d9d",
+      "caption": "The oracle CAM program for a steering rack housing, another task in the set: six indexed setups on a Haas VF-2 with a Haas HRT210 rotary table as the fourth axis. Source: Beautiful Machines"
+    },
+    {
+      "number": 15,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/9216b448-75b3-452d-bd40-8dfc3837dd05_1408x389.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/9216b448-75b3-452d-bd40-8dfc3837dd05_1408x389.png",
+      "sourceBytes": 783319,
+      "embeddedBytes": 153950,
+      "sourceWidth": 1408,
+      "sourceHeight": 389,
+      "embeddedWidth": 1408,
+      "embeddedHeight": 389,
+      "sha256": "67a249a0f02e993f79dce47b60ea021cd40884e01d94e4da4c905c53be6e29c7",
+      "caption": "Antmicro’s RDIMM DDR5 tester, as cited in Diode’s PCB Gym: the assembled reference board (left) and its twelve copper layers (right). Source: Beautiful Machines"
+    },
+    {
+      "number": 16,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/abfad5b3-16fb-4071-9cab-d2d08257e861_1254x1254.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/abfad5b3-16fb-4071-9cab-d2d08257e861_1254x1254.png",
+      "sourceBytes": 1756790,
+      "embeddedBytes": 99892,
+      "sourceWidth": 1254,
+      "sourceHeight": 1254,
+      "embeddedWidth": 1254,
+      "embeddedHeight": 1254,
+      "sha256": "ddda5883d75126e595ebe6c86d826e2d91f5ca326b42777dbe631abb6adfa37e",
+      "caption": "The compressor assembly, with the housing the agent designs shown in orange around the supplied parts. Source: Beautiful Machines"
+    },
+    {
+      "number": 17,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/c8cb16f1-f757-4061-904d-585668765bbd_1672x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/c8cb16f1-f757-4061-904d-585668765bbd_1672x2048.png",
+      "sourceBytes": 765869,
+      "embeddedBytes": 633226,
+      "sourceWidth": 1672,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1672,
+      "embeddedHeight": 2048,
+      "sha256": "ce9e2ebaa6bd187af2fbee7e2877550ec35095de4b6127fedbc3b235d7f415a9",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 18,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/095b3785-a11d-48e9-a26f-23671c01301b_1960x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/095b3785-a11d-48e9-a26f-23671c01301b_1960x2048.png",
+      "sourceBytes": 1577366,
+      "embeddedBytes": 262405,
+      "sourceWidth": 1960,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1985,
+      "sha256": "22582502a6652c236ff39873122b405bd13abaf3b7c1bb4cc4332b2e56dea597",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 19,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/87c3032f-4c36-4960-abe4-d5011751bb61_2048x1732.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/87c3032f-4c36-4960-abe4-d5011751bb61_2048x1732.png",
+      "sourceBytes": 574617,
+      "embeddedBytes": 380252,
+      "sourceWidth": 2048,
+      "sourceHeight": 1732,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1607,
+      "sha256": "280d9e2ad28c38d0fc989af9a40bd1a3baa92e6c55041fb5fcd2230e2b373d9d",
+      "caption": "Source: Arithmetic"
+    },
+    {
+      "number": 20,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/177cd8ba-430d-4794-b554-06207ca34c58_2048x1748.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/177cd8ba-430d-4794-b554-06207ca34c58_2048x1748.png",
+      "sourceBytes": 442907,
+      "embeddedBytes": 322905,
+      "sourceWidth": 2048,
+      "sourceHeight": 1748,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1622,
+      "sha256": "cd97b82f5e76bebc96dfd45850ae5c68703f8d532d97b5499af460697893c877",
+      "caption": "Source: Arithmetic"
+    },
+    {
+      "number": 21,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/cbe8648b-a244-4555-9dfc-f106a017caf7_1897x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/cbe8648b-a244-4555-9dfc-f106a017caf7_1897x2048.png",
+      "sourceBytes": 1592193,
+      "embeddedBytes": 271286,
+      "sourceWidth": 1897,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1897,
+      "embeddedHeight": 2048,
+      "sha256": "a8c7414d04aec8b15c5021aa9c391662dd64c639a13289d00d6de6d72a0b2aec",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 22,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/34d425f7-c976-4f14-8431-c7b491245879_2048x1698.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/34d425f7-c976-4f14-8431-c7b491245879_2048x1698.png",
+      "sourceBytes": 483238,
+      "embeddedBytes": 239694,
+      "sourceWidth": 2048,
+      "sourceHeight": 1698,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1575,
+      "sha256": "9f5939851c6a55fa86682eb5344d77b30f8f90eed2b65270ba8a7889d359d9c2",
+      "caption": "Source: Living Context"
+    },
+    {
+      "number": 23,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/a8fa2c70-03c9-4d11-80a2-3dc46dbf873b_1992x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/a8fa2c70-03c9-4d11-80a2-3dc46dbf873b_1992x2048.png",
+      "sourceBytes": 524611,
+      "embeddedBytes": 272180,
+      "sourceWidth": 1992,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1953,
+      "sha256": "40feb4c42a4ecc570c9e2e1d1ec9115e387dc7f447534dd5dc6d519553bb2584",
+      "caption": "Source: Living Context"
+    },
+    {
+      "number": 24,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/017398e8-0c8e-4ff4-8e5e-8a40947118bd_2048x1942.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/017398e8-0c8e-4ff4-8e5e-8a40947118bd_2048x1942.png",
+      "sourceBytes": 983105,
+      "embeddedBytes": 545806,
+      "sourceWidth": 2048,
+      "sourceHeight": 1942,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1802,
+      "sha256": "32d5886061419c4d58b829b51c1d0c9cca2f9aece081b51ffe9a785f628e0837",
+      "caption": "Source: Living Context"
+    },
+    {
+      "number": 25,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/9e5c7285-a13c-4299-bce5-b9d24198719a_1954x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/9e5c7285-a13c-4299-bce5-b9d24198719a_1954x2048.png",
+      "sourceBytes": 1927113,
+      "embeddedBytes": 255153,
+      "sourceWidth": 1954,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1991,
+      "sha256": "3d2e9033e25d036d2b96cf230d64215e9609ef0be9fa5295c2d500a384a24bed",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 26,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/6eca86b4-478b-4012-aa3a-da1bd8c76ded_2048x1271.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/6eca86b4-478b-4012-aa3a-da1bd8c76ded_2048x1271.png",
+      "sourceBytes": 211141,
+      "embeddedBytes": 127694,
+      "sourceWidth": 2048,
+      "sourceHeight": 1271,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1179,
+      "sha256": "9c95b2cd85c8c49e7cb060507d4bd357efa665a7c737574f58f260dfac65de67",
+      "caption": "Source: Aria"
+    },
+    {
+      "number": 27,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/4f258360-5529-4c33-8878-b4c97a176d1d_2048x1377.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/4f258360-5529-4c33-8878-b4c97a176d1d_2048x1377.png",
+      "sourceBytes": 243418,
+      "embeddedBytes": 130275,
+      "sourceWidth": 2048,
+      "sourceHeight": 1377,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1277,
+      "sha256": "bab01e0f776935074a9e2c9a44c5c4fa682a6a7e8f7bb9a5925edc5d8d68f330",
+      "caption": "Source: Aria"
+    },
+    {
+      "number": 28,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/50b127ca-5846-4d30-9857-0c085b64851d_1519x872.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/50b127ca-5846-4d30-9857-0c085b64851d_1519x872.png",
+      "sourceBytes": 174255,
+      "embeddedBytes": 145518,
+      "sourceWidth": 1519,
+      "sourceHeight": 872,
+      "embeddedWidth": 1519,
+      "embeddedHeight": 872,
+      "sha256": "bc64c89d0e3a43d52153c54fe55427286e97b4add0abac4b5c86d5ac972bbf56",
+      "caption": "Source: Arcverex"
+    },
+    {
+      "number": 29,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/e13e09d8-5c2b-4375-a702-43c9e6fa15d1_2048x1237.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/e13e09d8-5c2b-4375-a702-43c9e6fa15d1_2048x1237.png",
+      "sourceBytes": 204049,
+      "embeddedBytes": 128953,
+      "sourceWidth": 2048,
+      "sourceHeight": 1237,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1148,
+      "sha256": "f27fe62ba0f8c8a6550a13e4e49496e6168b54db369d8f438cb41f7095c8bc25",
+      "caption": "Source: Arcverex"
+    },
+    {
+      "number": 30,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/f06dc6bd-8905-4ec7-80e2-d18468b93941_2048x1470.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/f06dc6bd-8905-4ec7-80e2-d18468b93941_2048x1470.png",
+      "sourceBytes": 781458,
+      "embeddedBytes": 309512,
+      "sourceWidth": 2048,
+      "sourceHeight": 1470,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1364,
+      "sha256": "98510a1d66abd49fc650c54b1a2ea8311c8a07e3129ecd5b385ca1a6acf16026",
+      "caption": "Source: Ergodex"
+    },
+    {
+      "number": 31,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/563b12e9-6197-4b16-a874-325ac6616201_1961x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/563b12e9-6197-4b16-a874-325ac6616201_1961x2048.png",
+      "sourceBytes": 2076583,
+      "embeddedBytes": 257752,
+      "sourceWidth": 1961,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1984,
+      "sha256": "f3a5f6f8bdef6a5dd1321024371c109ecbcb5749be2afdfcda9c1219c57c1350",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 32,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/dda75542-e6d1-464d-8134-43ff7b2047dc_1806x248.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/dda75542-e6d1-464d-8134-43ff7b2047dc_1806x248.png",
+      "sourceBytes": 45961,
+      "embeddedBytes": 57188,
+      "sourceWidth": 1806,
+      "sourceHeight": 248,
+      "embeddedWidth": 1806,
+      "embeddedHeight": 248,
+      "sha256": "f63fdb6e8d5180337302d2c88b4a578eec57470c248157a7d0a27094278ea852",
+      "caption": "Source: LatchBio"
+    },
+    {
+      "number": 33,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/5cfbf230-9795-4fdd-aa0e-81ec2655a319_1800x630.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/5cfbf230-9795-4fdd-aa0e-81ec2655a319_1800x630.png",
+      "sourceBytes": 133388,
+      "embeddedBytes": 91772,
+      "sourceWidth": 1800,
+      "sourceHeight": 630,
+      "embeddedWidth": 1800,
+      "embeddedHeight": 630,
+      "sha256": "d849dff37649c2ad3785981555a6e504bd96cca93b8d6cf67944fa278655a98e",
+      "caption": "Source: LatchBio"
+    },
+    {
+      "number": 34,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/9e711eef-72ab-43da-85c3-0cb407255c72_1923x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/9e711eef-72ab-43da-85c3-0cb407255c72_1923x2048.png",
+      "sourceBytes": 2102639,
+      "embeddedBytes": 281611,
+      "sourceWidth": 1923,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 2024,
+      "sha256": "8d234e874a19c7de7a5b395a48028718055663206489b8d897c17475aef4109b",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 35,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/48681886-b881-4882-b23b-e32558c7e0a9_1530x844.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/48681886-b881-4882-b23b-e32558c7e0a9_1530x844.png",
+      "sourceBytes": 342697,
+      "embeddedBytes": 169795,
+      "sourceWidth": 1530,
+      "sourceHeight": 844,
+      "embeddedWidth": 1530,
+      "embeddedHeight": 844,
+      "sha256": "7be11a467e5aac2a3c2954a2bebec62231e7b07d040762f32dc8ce4eee5d04d1",
+      "caption": "Source: ValenceForge"
+    },
+    {
+      "number": 36,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/aedb688f-189b-4c46-8fb9-4da16ef0bed3_1840x590.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/aedb688f-189b-4c46-8fb9-4da16ef0bed3_1840x590.png",
+      "sourceBytes": 95305,
+      "embeddedBytes": 83106,
+      "sourceWidth": 1840,
+      "sourceHeight": 590,
+      "embeddedWidth": 1840,
+      "embeddedHeight": 590,
+      "sha256": "d1b2b797d779a9638252eb3b1717ac77c2729c00355e5ca1bf947c826448cd2c",
+      "caption": "Source: Emulated"
+    },
+    {
+      "number": 37,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/0afadf77-8faa-4174-812c-2e0e25ae898b_1840x876.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/0afadf77-8faa-4174-812c-2e0e25ae898b_1840x876.png",
+      "sourceBytes": 325545,
+      "embeddedBytes": 200079,
+      "sourceWidth": 1840,
+      "sourceHeight": 876,
+      "embeddedWidth": 1840,
+      "embeddedHeight": 876,
+      "sha256": "527074ea693008714664fc5846a1dc97bcb2d4f0ef14033bf1277dae646cc837",
+      "caption": "Source: Emulated"
+    },
+    {
+      "number": 38,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/40a1b513-95f3-4f66-999f-7608775f7793_1840x1094.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/40a1b513-95f3-4f66-999f-7608775f7793_1840x1094.png",
+      "sourceBytes": 1505118,
+      "embeddedBytes": 491383,
+      "sourceWidth": 1840,
+      "sourceHeight": 1094,
+      "embeddedWidth": 1840,
+      "embeddedHeight": 1094,
+      "sha256": "a7d81b64371e0c3dcdbbc1307d4feca3cae82a19f7c0681b0f51778e681a7171",
+      "caption": "Source: Emulated"
+    },
+    {
+      "number": 39,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/37386117-9270-43c8-b247-aa259e7e732d_1891x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/37386117-9270-43c8-b247-aa259e7e732d_1891x2048.png",
+      "sourceBytes": 2070718,
+      "embeddedBytes": 274347,
+      "sourceWidth": 1891,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1891,
+      "embeddedHeight": 2048,
+      "sha256": "248a844ac9c93803743477f988277ec503728f7c3cb1cd38ffa1fada742974de",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 40,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/ad92f632-8775-405b-be28-d1bba881e9a9_2048x1225.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/ad92f632-8775-405b-be28-d1bba881e9a9_2048x1225.png",
+      "sourceBytes": 307842,
+      "embeddedBytes": 218548,
+      "sourceWidth": 2048,
+      "sourceHeight": 1225,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1136,
+      "sha256": "fa9c14ff05ac46714f7c7a833c9a0cd357074cb2252e35089b582ca932967207",
+      "caption": "Source: Chakra"
+    },
+    {
+      "number": 41,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/ec45ed3c-2301-46df-857e-a71bdf605d7f_1959x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/ec45ed3c-2301-46df-857e-a71bdf605d7f_1959x2048.png",
+      "sourceBytes": 1601847,
+      "embeddedBytes": 249742,
+      "sourceWidth": 1959,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1986,
+      "sha256": "b1a3f85c3917df55c1288b93205a30bf0e3f715adfb21d9e518f4d1a39afda8d",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 42,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/b7642845-f3c3-4cad-85e1-2bbde23a05a0_1522x824.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/b7642845-f3c3-4cad-85e1-2bbde23a05a0_1522x824.png",
+      "sourceBytes": 193047,
+      "embeddedBytes": 133237,
+      "sourceWidth": 1522,
+      "sourceHeight": 824,
+      "embeddedWidth": 1522,
+      "embeddedHeight": 824,
+      "sha256": "4d5f31e455038b12be89e0ac8f73979b68e6fd091bf710a2bf361d33c9b0037a",
+      "caption": "Source: Third Moment"
+    },
+    {
+      "number": 43,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/6f5387f7-b82c-4628-8139-99072a728314_1967x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/6f5387f7-b82c-4628-8139-99072a728314_1967x2048.png",
+      "sourceBytes": 1757216,
+      "embeddedBytes": 252015,
+      "sourceWidth": 1967,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1978,
+      "sha256": "852ec76165f736a9268feadb4e821a5df50e27af553fe1de444c8f1f91babc3b",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 44,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/a506480c-a4fe-4fdb-a1ea-2f67f1e7e50b_1536x880.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/a506480c-a4fe-4fdb-a1ea-2f67f1e7e50b_1536x880.png",
+      "sourceBytes": 121450,
+      "embeddedBytes": 116147,
+      "sourceWidth": 1536,
+      "sourceHeight": 880,
+      "embeddedWidth": 1536,
+      "embeddedHeight": 880,
+      "sha256": "254c334c97b742b408e6a271cda61faa734b4d47b9e69fd354a77417771e491b",
+      "caption": "Source: Datacurve"
+    },
+    {
+      "number": 45,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/c6f1aa9a-b5c8-48fe-bc9f-f529cc4553dc_2042x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/c6f1aa9a-b5c8-48fe-bc9f-f529cc4553dc_2042x2048.png",
+      "sourceBytes": 414199,
+      "embeddedBytes": 219250,
+      "sourceWidth": 2042,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 1906,
+      "sha256": "31958fafc1dfb031b744b34a74e8d53f52abadf6b17692f4d30bced0fd934636",
+      "caption": "Source: Datacurve"
+    },
+    {
+      "number": 46,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/d5f623e7-3874-4d21-8bc8-3add06bcde4f_1935x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/d5f623e7-3874-4d21-8bc8-3add06bcde4f_1935x2048.png",
+      "sourceBytes": 2104985,
+      "embeddedBytes": 251997,
+      "sourceWidth": 1935,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 2011,
+      "sha256": "bec7c8f69d71ff276e0994f3f14972cb5c31fa8bc11a47083b9c161f5b430b5b",
+      "caption": "Source: GDPx"
+    },
+    {
+      "number": 47,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/b6babac6-de68-4190-b72f-4055a416b5a0_2048x1053.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/b6babac6-de68-4190-b72f-4055a416b5a0_2048x1053.png",
+      "sourceBytes": 404610,
+      "embeddedBytes": 205571,
+      "sourceWidth": 2048,
+      "sourceHeight": 1053,
+      "embeddedWidth": 1900,
+      "embeddedHeight": 977,
+      "sha256": "1705e9c5e93b741fbbed647e214299cc765eff48d586fbd90e5d91636dca7ca7",
+      "caption": "Source: Fleet"
+    },
+    {
+      "number": 48,
+      "sourceUrl": "https://substack-post-media.s3.amazonaws.com/public/images/ed0c4ce9-e6db-4dd0-9f8e-2278466f4acd_1446x2048.png",
+      "fetchedFrom": "https://substack-post-media.s3.amazonaws.com/public/images/ed0c4ce9-e6db-4dd0-9f8e-2278466f4acd_1446x2048.png",
+      "sourceBytes": 364795,
+      "embeddedBytes": 225890,
+      "sourceWidth": 1446,
+      "sourceHeight": 2048,
+      "embeddedWidth": 1446,
+      "embeddedHeight": 2048,
+      "sha256": "a3baba8eb08d51c919cdf605c6dd48baa5925682a0f4b7afc5932c22ba71a942",
+      "caption": "Source: Fleet"
+    }
+  ],
+  "browserAudit": [
+    {
+      "number": 1,
+      "width": 1900,
+      "height": 1823,
+      "complete": true
+    },
+    {
+      "number": 2,
+      "width": 1900,
+      "height": 1780,
+      "complete": true
+    },
+    {
+      "number": 3,
+      "width": 1900,
+      "height": 1954,
+      "complete": true
+    },
+    {
+      "number": 4,
+      "width": 1900,
+      "height": 1144,
+      "complete": true
+    },
+    {
+      "number": 5,
+      "width": 1900,
+      "height": 1151,
+      "complete": true
+    },
+    {
+      "number": 6,
+      "width": 1900,
+      "height": 1164,
+      "complete": true
+    },
+    {
+      "number": 7,
+      "width": 1511,
+      "height": 851,
+      "complete": true
+    },
+    {
+      "number": 8,
+      "width": 1900,
+      "height": 1351,
+      "complete": true
+    },
+    {
+      "number": 9,
+      "width": 1513,
+      "height": 843,
+      "complete": true
+    },
+    {
+      "number": 10,
+      "width": 1900,
+      "height": 1997,
+      "complete": true
+    },
+    {
+      "number": 11,
+      "width": 1900,
+      "height": 1069,
+      "complete": true
+    },
+    {
+      "number": 12,
+      "width": 1900,
+      "height": 1102,
+      "complete": true
+    },
+    {
+      "number": 13,
+      "width": 1900,
+      "height": 2021,
+      "complete": true
+    },
+    {
+      "number": 14,
+      "width": 1024,
+      "height": 1536,
+      "complete": true
+    },
+    {
+      "number": 15,
+      "width": 1408,
+      "height": 389,
+      "complete": true
+    },
+    {
+      "number": 16,
+      "width": 1254,
+      "height": 1254,
+      "complete": true
+    },
+    {
+      "number": 17,
+      "width": 1672,
+      "height": 2048,
+      "complete": true
+    },
+    {
+      "number": 18,
+      "width": 1900,
+      "height": 1985,
+      "complete": true
+    },
+    {
+      "number": 19,
+      "width": 1900,
+      "height": 1607,
+      "complete": true
+    },
+    {
+      "number": 20,
+      "width": 1900,
+      "height": 1622,
+      "complete": true
+    },
+    {
+      "number": 21,
+      "width": 1897,
+      "height": 2048,
+      "complete": true
+    },
+    {
+      "number": 22,
+      "width": 1900,
+      "height": 1575,
+      "complete": true
+    },
+    {
+      "number": 23,
+      "width": 1900,
+      "height": 1953,
+      "complete": true
+    },
+    {
+      "number": 24,
+      "width": 1900,
+      "height": 1802,
+      "complete": true
+    },
+    {
+      "number": 25,
+      "width": 1900,
+      "height": 1991,
+      "complete": true
+    },
+    {
+      "number": 26,
+      "width": 1900,
+      "height": 1179,
+      "complete": true
+    },
+    {
+      "number": 27,
+      "width": 1900,
+      "height": 1277,
+      "complete": true
+    },
+    {
+      "number": 28,
+      "width": 1519,
+      "height": 872,
+      "complete": true
+    },
+    {
+      "number": 29,
+      "width": 1900,
+      "height": 1148,
+      "complete": true
+    },
+    {
+      "number": 30,
+      "width": 1900,
+      "height": 1364,
+      "complete": true
+    },
+    {
+      "number": 31,
+      "width": 1900,
+      "height": 1984,
+      "complete": true
+    },
+    {
+      "number": 32,
+      "width": 1806,
+      "height": 248,
+      "complete": true
+    },
+    {
+      "number": 33,
+      "width": 1800,
+      "height": 630,
+      "complete": true
+    },
+    {
+      "number": 34,
+      "width": 1900,
+      "height": 2024,
+      "complete": true
+    },
+    {
+      "number": 35,
+      "width": 1530,
+      "height": 844,
+      "complete": true
+    },
+    {
+      "number": 36,
+      "width": 1840,
+      "height": 590,
+      "complete": true
+    },
+    {
+      "number": 37,
+      "width": 1840,
+      "height": 876,
+      "complete": true
+    },
+    {
+      "number": 38,
+      "width": 1840,
+      "height": 1094,
+      "complete": true
+    },
+    {
+      "number": 39,
+      "width": 1891,
+      "height": 2048,
+      "complete": true
+    },
+    {
+      "number": 40,
+      "width": 1900,
+      "height": 1136,
+      "complete": true
+    },
+    {
+      "number": 41,
+      "width": 1900,
+      "height": 1986,
+      "complete": true
+    },
+    {
+      "number": 42,
+      "width": 1522,
+      "height": 824,
+      "complete": true
+    },
+    {
+      "number": 43,
+      "width": 1900,
+      "height": 1978,
+      "complete": true
+    },
+    {
+      "number": 44,
+      "width": 1536,
+      "height": 880,
+      "complete": true
+    },
+    {
+      "number": 45,
+      "width": 1900,
+      "height": 1906,
+      "complete": true
+    },
+    {
+      "number": 46,
+      "width": 1900,
+      "height": 2011,
+      "complete": true
+    },
+    {
+      "number": 47,
+      "width": 1900,
+      "height": 977,
+      "complete": true
+    },
+    {
+      "number": 48,
+      "width": 1446,
+      "height": 2048,
+      "complete": true
+    }
+  ],
+  "output": {
+    "file": "GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf",
+    "bytes": 11998204,
+    "sha256": "89ed682ec5430aa43f6381ded0c390943066473242d611cab1f090c969cfbbe2"
+  }
+}
