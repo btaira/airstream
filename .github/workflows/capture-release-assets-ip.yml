@@ -1,0 +1,41 @@
+name: Capture Release Asset Host IP
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    if: contains(github.event.head_commit.message, 'Capture release asset host IP for sandbox transfer') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Resolve host
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq dnsutils
+          dig +short A release-assets.githubusercontent.com | grep -E '^[0-9]+(\.[0-9]+){3}$' | sort -u > reports/gdpx/release-assets-ipv4.txt
+          test -s reports/gdpx/release-assets-ipv4.txt
+          cat reports/gdpx/release-assets-ipv4.txt
+
+      - name: Commit IPs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx/release-assets-ipv4.txt
+          git commit -m 'Record release asset host IPv4 addresses [skip ci]'
+          git push origin HEAD:automation/gdpx-figures-20261128
