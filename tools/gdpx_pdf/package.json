@@ -1,0 +1,13 @@
+{
+  "name": "gdpx-illustrated-pdf",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "playwright": "^1.51.1",
+    "sharp": "^0.33.5"
+  }
+}
