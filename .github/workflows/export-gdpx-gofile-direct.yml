@@ -1,0 +1,48 @@
+name: Export Direct Gofile URL
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    if: contains(github.event.head_commit.message, 'Export direct Gofile CDN URL for GDPx PDF') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out illustrated PDF branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Upload and record direct URL
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF='reports/gdpx/GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf'
+          NAME=$(basename "$PDF")
+          RESPONSE=$(curl --fail --silent --show-error --max-time 300 -F "file=@${PDF}" https://upload.gofile.io/uploadfile)
+          STATUS=$(python -c 'import json,sys; print(json.loads(sys.stdin.read())["status"])' <<< "$RESPONSE")
+          test "$STATUS" = 'ok'
+          ID=$(python -c 'import json,sys; print(json.loads(sys.stdin.read())["data"]["id"])' <<< "$RESPONSE")
+          SERVER=$(python -c 'import json,sys; print(json.loads(sys.stdin.read())["data"]["servers"][0])' <<< "$RESPONSE")
+          PAGE_URL=$(python -c 'import json,sys; print(json.loads(sys.stdin.read())["data"]["downloadPage"])' <<< "$RESPONSE")
+          DIRECT_URL="https://${SERVER}.gofile.io/download/web/${ID}/${NAME}"
+          printf '%s\n%s\n' "$PAGE_URL" "$DIRECT_URL" | tee reports/gdpx/gofile-direct-urls.txt
+          printf '%s\n' "$RESPONSE" > reports/gdpx/gofile-upload-response.json
+          grep -Eq '^https://[^[:space:]]+\.gofile\.io/download/web/.+\.pdf$' reports/gdpx/gofile-direct-urls.txt
+
+      - name: Save Gofile URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx/gofile-direct-urls.txt reports/gdpx/gofile-upload-response.json
+          git commit -m 'Record direct Gofile GDPx URL [skip ci]'
+          git push origin HEAD:automation/gdpx-figures-20261128
