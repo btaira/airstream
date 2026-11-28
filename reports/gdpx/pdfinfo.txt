@@ -1,8 +1,8 @@
 Title:           GDPx: Measuring Frontier Model Capabilities Across the Most Valuable Domains - Illustrated Reader Edition
 Creator:         Chromium
 Producer:        Skia/PDF m159
-CreationDate:    Sat Nov 28 16:09:19 2026 UTC
-ModDate:         Sat Nov 28 16:09:19 2026 UTC
+CreationDate:    Sat Nov 28 16:11:04 2026 UTC
+ModDate:         Sat Nov 28 16:11:04 2026 UTC
 Custom Metadata: no
 Metadata Stream: no
 Tagged:          yes

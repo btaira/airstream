@@ -2,7 +2,7 @@
   "title": "GDPx: Measuring Frontier Model Capabilities Across the Most Valuable Domains",
   "sourceArticle": "https://newsletter.semianalysis.com/p/gdpx-measuring-frontier-model-capabilities",
   "archiveSource": "https://raw.githubusercontent.com/bayesiansapien/cere-bro/main/raw/rss/2026-11-02-semianalysis-gdpx-measuring-frontier-model-capabilities-across-the-m.md",
-  "generatedAt": "2026-11-28T16:08:53.093Z",
+  "generatedAt": "2026-11-28T16:10:38.715Z",
   "sourceFigureCount": 48,
   "figures": [
     {
@@ -923,6 +923,6 @@
   "output": {
     "file": "GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf",
     "bytes": 11998204,
-    "sha256": "89ed682ec5430aa43f6381ded0c390943066473242d611cab1f090c969cfbbe2"
+    "sha256": "a9337507f16f754156948c69d4bae6fb89f4a0161ab0b8d9de602a58e7782a1e"
   }
 }
