@@ -1,0 +1,71 @@
+name: Build GDPx Illustrated PDF
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+    paths-ignore:
+      - reports/gdpx/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/gdpx_pdf/package.json
+
+      - name: Install dependencies
+        working-directory: tools/gdpx_pdf
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium
+        working-directory: tools/gdpx_pdf
+        run: npx playwright install --with-deps chromium
+
+      - name: Build illustrated PDF
+        working-directory: tools/gdpx_pdf
+        run: npm run build
+
+      - name: Verify PDF and rendered pages
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF='reports/gdpx/GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf'
+          grep -q 'Status: PASS' reports/gdpx/qa.txt
+          pdfinfo "$PDF" | tee reports/gdpx/pdfinfo.txt
+          PAGES=$(pdfinfo "$PDF" | awk '/^Pages:/ {print $2}')
+          test "$PAGES" -ge 50
+          mkdir -p reports/gdpx/render-check
+          pdftoppm -f 1 -l 1 -r 110 -png -singlefile "$PDF" reports/gdpx/render-check/first
+          pdftoppm -f "$PAGES" -l "$PAGES" -r 110 -png -singlefile "$PDF" reports/gdpx/render-check/last
+          test -s reports/gdpx/render-check/first.png
+          test -s reports/gdpx/render-check/last.png
+
+      - name: Commit generated PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx
+          if git diff --cached --quiet; then
+            echo 'No generated changes to commit.'
+          else
+            git commit -m 'Build GDPx illustrated reader PDF [skip ci]'
+            git push origin HEAD:automation/gdpx-figures-20261128
+          fi
