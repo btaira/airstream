@@ -1,0 +1,50 @@
+name: Export GDPx PDF through Filebin
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    if: contains(github.event.head_commit.message, 'Export GDPx PDF through Filebin for chat delivery') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Check out illustrated PDF branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Upload verified PDF to Filebin
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF='reports/gdpx/GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf'
+          NAME=$(basename "$PDF")
+          test -s "$PDF"
+          BIN="gdpx-$(date +%s)-$(openssl rand -hex 4)"
+          DIRECT_URL="https://filebin.net/${BIN}/${NAME}"
+          PAGE_URL="https://filebin.net/${BIN}"
+          curl --fail --show-error --silent --retry 4 --retry-all-errors --max-time 300 \
+            -H 'Content-Type: application/pdf' \
+            --upload-file "$PDF" \
+            "$DIRECT_URL" > reports/gdpx/filebin-upload-response.json
+          printf '%s\n%s\n' "$PAGE_URL" "$DIRECT_URL" | tee reports/gdpx/filebin-download-urls.txt
+          curl --fail --silent --show-error --head --max-time 60 "$DIRECT_URL" | tee reports/gdpx/filebin-head.txt
+          grep -qi 'content-type: application/pdf' reports/gdpx/filebin-head.txt
+
+      - name: Save Filebin URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx/filebin-download-urls.txt reports/gdpx/filebin-upload-response.json reports/gdpx/filebin-head.txt
+          git commit -m 'Record Filebin GDPx download URLs [skip ci]'
+          git push origin HEAD:automation/gdpx-figures-20261128
