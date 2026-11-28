@@ -1,0 +1,44 @@
+name: Export GDPx PDF through Pixeldrain
+
+on:
+  push:
+    branches:
+      - automation/gdpx-figures-20261128
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  export:
+    if: contains(github.event.head_commit.message, 'Export GDPx PDF through Pixeldrain for chat delivery') || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out illustrated PDF branch
+        uses: actions/checkout@v4
+        with:
+          ref: automation/gdpx-figures-20261128
+
+      - name: Upload verified PDF
+        shell: bash
+        run: |
+          set -euo pipefail
+          PDF='reports/gdpx/GDPx_Measuring_Frontier_Model_Capabilities_Illustrated_Reader.pdf'
+          test -s "$PDF"
+          RESPONSE=$(curl --fail --silent --show-error --max-time 300 -T "$PDF" https://pixeldrain.com/api/file/)
+          ID=$(python -c 'import json,sys; d=json.loads(sys.stdin.read()); assert d.get("success"); print(d["id"])' <<< "$RESPONSE")
+          PAGE_URL="https://pixeldrain.com/u/${ID}"
+          FILE_URL="https://pixeldrain.com/api/file/${ID}"
+          printf '%s\n%s\n' "$PAGE_URL" "$FILE_URL" | tee reports/gdpx/pixeldrain-download-urls.txt
+          grep -Eq '^https://pixeldrain\.com/u/[A-Za-z0-9]+$' reports/gdpx/pixeldrain-download-urls.txt
+
+      - name: Save Pixeldrain URLs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add reports/gdpx/pixeldrain-download-urls.txt
+          git commit -m 'Record Pixeldrain GDPx download URLs [skip ci]'
+          git push origin HEAD:automation/gdpx-figures-20261128
